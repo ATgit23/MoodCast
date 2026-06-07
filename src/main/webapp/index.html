@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>MoodCast</title>
+    <link rel="stylesheet" href="css/style.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="container">
+    <header>
+        <div class="logo">🎵 MoodCast</div>
+        <p class="tagline">Tell us how you feel. We'll find the perfect soundtrack.</p>
+    </header>
+
+
+    <main class="card">
+        <h2>How are you feeling right now?</h2>
+        <p class="sub">Type anything — a sentence, your thoughts, or just a few words.</p>
+
+        <div class="input-group">
+            <label for="moodInput" class="sr-label">Describe your mood</label>
+            <textarea id="moodInput"
+                      placeholder="e.g. I feel really happy today!  /  I'm so stressed and tired..."
+                      rows="4"
+                      maxlength="500"
+                      oninput="document.getElementById('charCount').textContent = this.value.length"></textarea>
+            <span class="char-counter"><span id="charCount">0</span>/500</span>
+        </div>
+
+        <button id="analyzeBtn" onclick="analyzeMood()">
+            Analyze My Mood ✨
+        </button>
+
+        <div id="errorMsg" class="error-msg hidden"></div>
+    </main>
+
+    <section class="examples">
+        <p>Try an example:</p>
+        <div class="chips">
+            <span class="chip" onclick="setExample('I feel absolutely amazing and so happy today!')">😊 Very Happy</span>
+            <span class="chip" onclick="setExample('Today was a good day, feeling positive!')">🙂 Positive</span>
+            <span class="chip" onclick="setExample('Just a normal day, nothing special.')">😐 Neutral</span>
+            <span class="chip" onclick="setExample('I am so stressed and tired, feeling upset.')">😔 Stressed</span>
+            <span class="chip" onclick="setExample('I feel completely hopeless and depressed.')">💔 Very Low</span>
+        </div>
+    </section>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
